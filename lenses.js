@@ -44,6 +44,7 @@ const lenses = [
     { id: "sony-55-18-za", brand: "Sony", name: "Sonnar T* FE 55mm F1.8 ZA", isZoom: false, focalLength: 55, minAperture: 1.8, price: 998, weight: 0.281, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sony_Zeiss_Sonnar_55mm_f1%2C8_ZA_SEL55F18Z.jpg" },
 
     // --- TELEPHOTO (70mm - 135mm) ---
+    { id: "sony-50-150-2-gm", brand: "Sony", name: "FE 50-150mm F2.0 GM", isZoom: true, minFocalLength: 50, maxFocalLength: 150, minAperture: 2.0, price: 2998, weight: 1.180, imageUrl: defaultImg },
     { id: "sony-70-200-28-gm2", brand: "Sony", name: "FE 70-200mm F2.8 GM II", isZoom: true, minFocalLength: 70, maxFocalLength: 200, minAperture: 2.8, price: 2798, weight: 1.045, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Sony_%CE%B17R_IV_26_oct_2019a.jpg" },
     { id: "sony-70-200-4-macro-g", brand: "Sony", name: "FE 70-200mm F4 Macro G OSS II", isZoom: true, minFocalLength: 70, maxFocalLength: 200, minAperture: 4.0, price: 1698, weight: 0.794, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Sony_FE_70-200mm_F4_Macro_G_OSS_II_by_Henry_S%C3%B6derlund.jpg" },
     { id: "tamron-70-180-28-g2", brand: "Tamron", name: "70-180mm F/2.8 G2", isZoom: true, minFocalLength: 70, maxFocalLength: 180, minAperture: 2.8, price: 1299, weight: 0.855, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/61/Nikon_D70D70S_autofocus_AF_drive_motor.jpg" },
@@ -62,6 +63,8 @@ const lenses = [
     { id: "sigma-135-18-art", brand: "Sigma", name: "135mm F1.8 DG HSM Art", isZoom: false, focalLength: 135, minAperture: 1.8, price: 1399, weight: 1.130, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Kazuto.Yamaki.photokina.2018.jpg" },
 
     // --- SUPER TELEPHOTO (200mm+) ---
+    { id: "sony-100-400-45-gm", brand: "Sony", name: "FE 100-400mm F4.5 GM OSS", isZoom: true, minFocalLength: 100, maxFocalLength: 400, minAperture: 4.5, price: 2798, weight: 1.450, imageUrl: defaultImg },
+    { id: "sony-400-800", brand: "Sony", name: "FE 400-800mm F5.6-6.3 G OSS", isZoom: true, minFocalLength: 400, maxFocalLength: 800, minAperture: 5.6, price: 3498, weight: 2.850, imageUrl: defaultImg },
     { id: "sony-100-400-gm", brand: "Sony", name: "FE 100-400mm F4.5-5.6 GM OSS", isZoom: true, minFocalLength: 100, maxFocalLength: 400, minAperture: 5.6, price: 2498, weight: 1.395, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sony_FE_100-400_zoom_lens.jpg" },
     { id: "sony-200-600-56-g", brand: "Sony", name: "FE 200-600mm F5.6-6.3 G", isZoom: true, minFocalLength: 200, maxFocalLength: 600, minAperture: 6.3, price: 1998, weight: 2.115, imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sony_FE_100-400_zoom_lens.jpg" },
     { id: "sony-300-28-gm", brand: "Sony", name: "FE 300mm F2.8 GM OSS", isZoom: false, focalLength: 300, minAperture: 2.8, price: 5998, weight: 1.470, imageUrl: defaultImg },

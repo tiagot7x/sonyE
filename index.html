@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fotografia: Simulador de Profundidade de Campo</title>
+    <meta name="description" content="Simule e compare o desfoque de fundo e a profundidade de campo usando lentes Sony, Sigma e Tamron.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="camera-bg"></div>
+    <header>
+        <img src="a9-logo.jpg" class="alpha-logo-img" alt="A9 III">
+        <h1>Sony E-Mount DOF <span>Simulator</span></h1>
+        <p>Full Frame E-Mount Lens Comparison</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Sony_logo.svg" alt="Sony Logo" class="sony-logo">
+    </header>
+
+    <main class="container">
+        <!-- Visualizer -->
+        <section class="visualizer-section">
+            <div class="visualizer-header">
+                <h2>Simulação Visual do Bokeh</h2>
+            </div>
+            <div class="canvas-container">
+                <canvas id="dof-canvas" width="1200" height="400"></canvas>
+            </div>
+            <div class="legend">
+                <span class="legend-item"><span class="color-box camera-box"></span> Câmera</span>
+                <span class="legend-item"><span class="color-box focus-box"></span> Área em Foco (DoF)</span>
+                <span class="legend-item"><span class="color-box subject-box"></span> Sujeito</span>
+                <span class="legend-item"><span class="color-box blur-box"></span> Bokeh</span>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls-section">
+            <!-- Panel A -->
+            <div class="panel" id="panel-a">
+                <div class="panel-header" style="border-top-color: var(--accent-a);">
+                    <h3>Lente A (Setup 1)</h3>
+                </div>
+                <div class="control-group">
+                    <label for="lens-a">Escolha a Lente</label>
+                    <select id="lens-a"></select>
+                    <div class="lens-meta" id="meta-a">
+                        Preço: <span class="meta-price" id="price-a">-</span> &nbsp;|&nbsp; 
+                        Peso: <span class="meta-weight" id="weight-a">-</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="focal-a">Distância Focal: <span id="focal-val-a">85</span>mm</label>
+                    <input type="range" id="focal-a" min="12" max="600" value="85" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="aperture-a">Abertura: f/<span id="aperture-val-a">1.4</span></label>
+                    <input type="range" id="aperture-a" min="0" max="11" value="1" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="distance-a">Distância do Sujeito: <span id="distance-val-a">1.0</span>m</label>
+                    <input type="range" id="distance-a" min="0.5" max="20" value="1.0" step="0.1">
+                </div>
+                
+                <div class="results-card">
+                    <div class="result-row">
+                        <span>Near Focus:</span>
+                        <strong id="res-near-a">-</strong>
+                    </div>
+                    <div class="result-row">
+                        <span>Far Focus:</span>
+                        <strong id="res-far-a">-</strong>
+                    </div>
+                    <div class="result-row highlight-row">
+                        <span>Total DoF:</span>
+                        <strong id="res-total-a">-</strong>
+                    </div>
+                    <div class="result-row blur-row" style="color: var(--accent-a);">
+                        <span>Desfoque Infinito:</span>
+                        <strong id="res-blur-a">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel B -->
+            <div class="panel" id="panel-b">
+                <div class="panel-header" style="border-top-color: var(--accent-b);">
+                    <h3>Lente B (Setup 2)</h3>
+                </div>
+                <div class="control-group">
+                    <label for="lens-b">Escolha a Lente</label>
+                    <select id="lens-b"></select>
+                    <div class="lens-meta" id="meta-b">
+                        Preço: <span class="meta-price" id="price-b">-</span> &nbsp;|&nbsp; 
+                        Peso: <span class="meta-weight" id="weight-b">-</span>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="focal-b">Distância Focal: <span id="focal-val-b">50</span>mm</label>
+                    <input type="range" id="focal-b" min="12" max="600" value="50" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="aperture-b">Abertura: f/<span id="aperture-val-b">1.2</span></label>
+                    <input type="range" id="aperture-b" min="0" max="11" value="0" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="distance-b">Distância do Sujeito: <span id="distance-val-b">1.0</span>m</label>
+                    <input type="range" id="distance-b" min="0.5" max="20" value="1.0" step="0.1">
+                </div>
+                
+                <div class="results-card">
+                    <div class="result-row">
+                        <span>Near Focus:</span>
+                        <strong id="res-near-b">-</strong>
+                    </div>
+                    <div class="result-row">
+                        <span>Far Focus:</span>
+                        <strong id="res-far-b">-</strong>
+                    </div>
+                    <div class="result-row highlight-row">
+                        <span>Total DoF:</span>
+                        <strong id="res-total-b">-</strong>
+                    </div>
+                    <div class="result-row blur-row" style="color: var(--accent-b);">
+                        <span>Desfoque Infinito:</span>
+                        <strong id="res-blur-b">-</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="lenses.js"></script>
+    <script src="dof.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
